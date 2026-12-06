@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('vendor_listings', function (Blueprint $table) {
-            //
+            $table->string('state')->nullable();
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('vendor_listings', function (Blueprint $table) {
-            //
+            $table->dropColumn('state');
         });
     }
 };

@@ -19,7 +19,7 @@ class DirectoryController extends Controller
         }
         
         if ($location) {
-            $query->where('state', 'like', '%' . $location . '%');
+            $query->whereJsonContains('state', $location);
         }
 
         $listings = $query->get();

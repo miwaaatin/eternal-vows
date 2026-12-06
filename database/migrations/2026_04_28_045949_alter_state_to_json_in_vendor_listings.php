@@ -12,6 +12,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // The preceding add_state migration was empty in some deployed copies.
+        // Ensure the source column exists before reading and converting values.
+        if (! Schema::hasColumn('vendor_listings', 'state')) {
+            Schema::table('vendor_listings', function (Blueprint $table) {
+                $table->string('state')->nullable();
+            });
+        }
+
         // Update existing state values to be JSON arrays
         DB::table('vendor_listings')->whereNotNull('state')->get()->each(function ($listing) {
             $state = $listing->state;
