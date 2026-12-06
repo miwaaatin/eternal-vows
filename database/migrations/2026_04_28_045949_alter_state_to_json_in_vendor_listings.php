@@ -30,9 +30,14 @@ return new class extends Migration
             }
         });
 
-        Schema::table('vendor_listings', function (Blueprint $table) {
-            $table->json('state')->nullable()->change();
-        });
+        if (DB::getDriverName() === 'pgsql') {
+            // PostgreSQL requires an explicit cast when changing text to json.
+            DB::statement('ALTER TABLE vendor_listings ALTER COLUMN state TYPE json USING state::json');
+        } else {
+            Schema::table('vendor_listings', function (Blueprint $table) {
+                $table->json('state')->nullable()->change();
+            });
+        }
     }
 
     /**
