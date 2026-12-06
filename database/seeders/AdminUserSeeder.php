@@ -18,7 +18,7 @@ class AdminUserSeeder extends Seeder
             return;
         }
 
-        \App\Models\User::updateOrCreate(
+        \App\Models\User::firstOrCreate(
             ['email' => env('ADMIN_EMAIL', 'admin@example.com')],
             [
                 'name' => 'Admin',
