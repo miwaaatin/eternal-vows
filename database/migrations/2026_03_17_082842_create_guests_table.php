@@ -13,7 +13,7 @@ return new class extends Migration
 public function up(): void
 {
     Schema::table('guests', function (Blueprint $table) {
-        $table->enum('group', ['Bride\'s Side', 'Groom\'s Side']);
+        $table->string('group')->default("Bride's Side");
         $table->enum('invitation_status', ['Yes', 'No'])->default('No');
         // Keep the existing varchar column. PostgreSQL can't attach Laravel's
         // enum CHECK constraint while changing a column's type in one ALTER.
