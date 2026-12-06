@@ -12,7 +12,7 @@ COPY vite.config.js tailwind.config.js postcss.config.js ./
 RUN npm run build
 
 FROM php:8.3-apache
-ENV APP_ENV=production APP_DEBUG=false CACHE_STORE=file QUEUE_CONNECTION=sync SESSION_DRIVER=database
+ENV APP_ENV=production APP_DEBUG=false CACHE_STORE=file QUEUE_CONNECTION=sync SESSION_DRIVER=database LOG_CHANNEL=stderr
 RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
     && docker-php-ext-install pdo_pgsql \
     && a2enmod rewrite \
